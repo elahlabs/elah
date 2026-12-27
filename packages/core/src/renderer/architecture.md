@@ -144,7 +144,7 @@ flowchart TB
     end
 
     subgraph frames[Frame pipeline — core/media/video/]
-        VFP[VideoFrameProvider<br/>Mock | Synthetic | StreamingFrameProducer]
+        VFP["VideoFrameProvider<br/>Mock | Synthetic | StreamingFrameProducer"]
         FC[FrameCache]
         VDM[VideoDecoderManager]
         DMX[MediabunnyDemuxer]
@@ -385,7 +385,7 @@ sequenceDiagram
     SFP->>FC: cache.get(sourceFrame)
     FC-->>SFP: ImageBitmap (borrowed)
     SFP-->>VL: ImageBitmap
-    VL->>VL: VideoTexture.upload [borrow; never closes — §10]
+    VL->>VL: VideoTexture.upload [borrow#59; never closes — §10]
 ```
 
 ### 6.2 Blob-resolve step (Phase 1 Real Playback)
@@ -447,7 +447,7 @@ sequenceDiagram
     Resolver-->>GR: Scene { videos: [ActiveVideoClip { src }] }
 
     GR->>VL: draw(scene)
-    VL->>SFP: setPlayhead(frame) [fire-and-forget; triggers open-time reset]
+    VL->>SFP: setPlayhead(frame) [fire-and-forget#59; triggers open-time reset]
     VL->>SFP: getCurrent(frame) → null (cache miss — decoder warming up)
     Note over VL: keeps last texture content → no flicker
 
@@ -467,7 +467,7 @@ sequenceDiagram
     GR->>VL: draw(scene)
     VL->>SFP: setPlayhead(frame) [contiguous → no reset]
     VL->>SFP: getCurrent(frame) → ImageBitmap (cache hit)
-    VL->>VT: upload(ImageBitmap) → gl.texImage2D [borrow; never closes]
+    VL->>VT: upload(ImageBitmap) → gl.texImage2D [borrow#59; never closes]
     VT-->>GR: texture bound
     GR->>GR: gl.drawArrays → pixels on canvas
 ```
