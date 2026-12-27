@@ -13,10 +13,12 @@
     "build": "npm run build --workspace=apps/web",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "lint:tokens": "node scripts/check-tokens.mjs",
+    "lint:mermaid": "mermaid-lint",
     "verify:examples": "npm run build --prefix examples/minimal && npm run build --prefix examples/react && npm run build --prefix examples/next",
     "test": "npm run test --workspace=packages/core --workspace=packages/react --workspace=packages/timeline --workspace=packages/editor --workspace=packages/cli --workspace=packages/react-native --workspace=apps/web"
   },
   "devDependencies": {
+    "@mermaid-lint/cli": "^0.86.2",
     "rollup-plugin-visualizer": "^7.0.1"
   },
   "dependencies": {
