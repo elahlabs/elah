@@ -18,7 +18,7 @@
     "test": "npm run test --workspace=packages/core --workspace=packages/react --workspace=packages/timeline --workspace=packages/editor --workspace=packages/cli --workspace=packages/react-native --workspace=apps/web"
   },
   "devDependencies": {
-    "@mermaid-lint/cli": "^0.88.0",
+    "@mermaid-lint/cli": "^0.89.0",
     "rollup-plugin-visualizer": "^7.0.1"
   },
   "dependencies": {
