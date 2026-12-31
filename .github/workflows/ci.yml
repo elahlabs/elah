@@ -35,4 +35,6 @@ jobs:
 
       - run: npm run typecheck
 
+      - run: npm run lint:mermaid
+
       - run: npm run test
